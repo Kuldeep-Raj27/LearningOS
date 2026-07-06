@@ -1,0 +1,39 @@
+# curriculum/fractions.yaml
+# Phase 2: Curriculum specification for fraction addition.
+#
+# This file is the single source of truth for:
+#   - what knowledge is being assessed
+#   - which misconception is tracked
+#   - how raw evidence maps to belief weight
+#   - which policy to apply
+#   - when the system considers the diagnosis confident
+
+knowledge_node:
+  id: fraction_addition
+  description: >
+    Adding two fractions with unlike denominators requires finding a common
+    denominator. The correct algorithm is (a/b) + (c/d) = (ad + bc) / (bd).
+
+misconception:
+  id: NUMERATOR_DENOMINATOR_ADDITION
+  description: >
+    Student adds numerators together and denominators together separately.
+    Example: 3/4 + 2/5 is answered as 5/9 instead of 23/20.
+  # Each observable signal and how strongly it supports this misconception.
+  # Weights are positive floats; they will be normalized at runtime.
+  evidence_weights:
+    NUMERATORS_SUMMED: 0.6      # numerator equals a + c
+    DENOMINATORS_SUMMED: 0.4    # denominator equals b + d
+
+policy:
+  id: CONCEPT_REMINDER
+  trigger_misconception: NUMERATOR_DENOMINATOR_ADDITION
+  message: >
+    To add fractions, find a common denominator first.
+    3/4 + 2/5 = 15/20 + 8/20 = 23/20.
+    You cannot simply add the top numbers and the bottom numbers separately.
+
+exit_condition:
+  # Minimum belief score (0.0–1.0) required before the system acts on a diagnosis.
+  # Below this threshold the system reports "insufficient evidence".
+  min_belief_threshold: 0.5

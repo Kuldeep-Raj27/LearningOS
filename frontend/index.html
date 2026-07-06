@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Learning OS — fraction-addition misconception detector. Enter a fraction problem and your answer to receive an instant diagnostic." />
+  <title>Learning OS — Fraction Diagnostic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page">
+
+    <!-- ── Header ─────────────────────────────────────────────────────── -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon" aria-hidden="true">◈</span>
+        <span class="logo-text">Learning OS</span>
+        <span class="logo-version">v0.1</span>
+      </div>
+      <p class="header-sub">Fraction-addition misconception detector</p>
+    </header>
+
+    <!-- ── Main card ──────────────────────────────────────────────────── -->
+    <main class="main">
+      <section class="card" aria-labelledby="problem-heading">
+        <h1 id="problem-heading" class="card-title">Diagnose a student answer</h1>
+        <p class="card-desc">
+          Enter a fraction-addition problem and the student's answer.
+          The engine will detect whether the student added numerators and
+          denominators separately.
+        </p>
+
+        <!-- Problem row -->
+        <form id="diagnose-form" novalidate>
+          <fieldset class="problem-row">
+            <legend class="sr-only">Fraction problem</legend>
+
+            <!-- Fraction A -->
+            <div class="fraction-group" role="group" aria-label="First fraction">
+              <label class="sr-only" for="a-num">First fraction numerator</label>
+              <input id="a-num" class="fraction-input" type="number" min="1" max="99"
+                     placeholder="3" aria-label="Numerator of first fraction" required />
+              <div class="fraction-bar" aria-hidden="true"></div>
+              <label class="sr-only" for="a-den">First fraction denominator</label>
+              <input id="a-den" class="fraction-input" type="number" min="1" max="99"
+                     placeholder="4" aria-label="Denominator of first fraction" required />
+            </div>
+
+            <span class="operator" aria-label="plus">+</span>
+
+            <!-- Fraction B -->
+            <div class="fraction-group" role="group" aria-label="Second fraction">
+              <label class="sr-only" for="b-num">Second fraction numerator</label>
+              <input id="b-num" class="fraction-input" type="number" min="1" max="99"
+                     placeholder="2" aria-label="Numerator of second fraction" required />
+              <div class="fraction-bar" aria-hidden="true"></div>
+              <label class="sr-only" for="b-den">Second fraction denominator</label>
+              <input id="b-den" class="fraction-input" type="number" min="1" max="99"
+                     placeholder="5" aria-label="Denominator of second fraction" required />
+            </div>
+
+            <span class="operator" aria-label="equals">=</span>
+
+            <!-- Student answer -->
+            <div class="fraction-group answer-group" role="group" aria-label="Student answer">
+              <label class="sr-only" for="ans-num">Answer numerator</label>
+              <input id="ans-num" class="fraction-input answer-input" type="number" min="1" max="999"
+                     placeholder="?" aria-label="Student answer numerator" required />
+              <div class="fraction-bar" aria-hidden="true"></div>
+              <label class="sr-only" for="ans-den">Answer denominator</label>
+              <input id="ans-den" class="fraction-input answer-input" type="number" min="1" max="999"
+                     placeholder="?" aria-label="Student answer denominator" required />
+            </div>
+          </fieldset>
+
+          <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+
+          <button id="diagnose-btn" type="submit" class="diagnose-btn">
+            <span class="btn-text">Diagnose</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+      </section>
+
+      <!-- ── Result card (hidden until a response arrives) ────────────── -->
+      <section id="result-section" class="result-card" aria-live="polite" aria-label="Diagnosis result" hidden>
+
+        <div class="result-header">
+          <span id="result-icon" class="result-icon" aria-hidden="true"></span>
+          <div>
+            <h2 id="result-title" class="result-title"></h2>
+            <p id="result-policy" class="result-policy"></p>
+          </div>
+        </div>
+
+        <!-- Belief meter -->
+        <div class="belief-section">
+          <h3 class="section-label">Belief vector</h3>
+          <div id="belief-list" class="belief-list"></div>
+        </div>
+
+        <!-- Explanation -->
+        <div id="explanation-section" class="explanation-section">
+          <h3 class="section-label">Evidence detected</h3>
+          <ul id="explanation-list" class="explanation-list"></ul>
+        </div>
+
+        <!-- Policy message -->
+        <div id="policy-section" class="policy-box">
+          <h3 class="section-label">Instructional guidance</h3>
+          <p id="policy-message" class="policy-message"></p>
+        </div>
+
+      </section>
+    </main>
+
+    <footer class="footer">
+      Research prototype · Phase 7 · No data is stored
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
