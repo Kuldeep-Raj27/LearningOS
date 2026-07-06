@@ -1,0 +1,72 @@
+[
+  {
+    "id": "fraction_001",
+    "description": "Naive denominator addition over consecutive turns",
+    "domain": "Fraction Addition",
+    "difficulty": "Easy",
+    "problem": {
+      "a": {"num": 3, "den": 4},
+      "b": {"num": 2, "den": 5}
+    },
+    "events": [
+      { "answer": {"num": 5, "den": 9} },
+      { "answer": {"num": 5, "den": 9} }
+    ],
+    "expected": {
+      "misconception": "NUMERATOR_DENOMINATOR_ADDITION",
+      "policy": "CONCEPT_REMINDER"
+    }
+  },
+  {
+    "id": "fraction_002",
+    "description": "Single correct answer, no misconception triggered",
+    "domain": "Fraction Addition",
+    "difficulty": "Easy",
+    "problem": {
+      "a": {"num": 3, "den": 4},
+      "b": {"num": 2, "den": 5}
+    },
+    "events": [
+      { "answer": {"num": 23, "den": 20} }
+    ],
+    "expected": {
+      "misconception": null,
+      "policy": "NO_ACTION"
+    }
+  },
+  {
+    "id": "fraction_003",
+    "description": "Numerator only addition, does not cross threshold initially, requires multiple events",
+    "domain": "Fraction Addition",
+    "difficulty": "Medium",
+    "problem": {
+      "a": {"num": 3, "den": 4},
+      "b": {"num": 2, "den": 5}
+    },
+    "events": [
+      { "answer": {"num": 13, "den": 9} }
+    ],
+    "expected": {
+      "misconception": null,
+      "policy": "NO_ACTION"
+    }
+  },
+  {
+    "id": "fraction_004",
+    "description": "Consistent error leading to threshold crossing",
+    "domain": "Fraction Addition",
+    "difficulty": "Medium",
+    "problem": {
+      "a": {"num": 3, "den": 4},
+      "b": {"num": 2, "den": 5}
+    },
+    "events": [
+      { "answer": {"num": 5, "den": 20} },
+      { "answer": {"num": 5, "den": 20} }
+    ],
+    "expected": {
+      "misconception": "NUMERATOR_DENOMINATOR_ADDITION",
+      "policy": "CONCEPT_REMINDER"
+    }
+  }
+]

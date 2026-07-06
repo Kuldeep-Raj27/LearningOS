@@ -1,0 +1,9 @@
+INTER-RATER AGREEMENT REPORT
+
+Cases: 4
+Observed Agreement: 0.75
+Expected Agreement: 0.50
+Cohen's Kappa: 0.50
+
+Interpretation:
+Moderate agreement between teachers

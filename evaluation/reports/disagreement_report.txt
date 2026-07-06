@@ -1,0 +1,11 @@
+DISCREPANCY ANALYSIS
+
+Case: real_case_004
+Teacher Consensus: ADD_DENOM
+Engine Prediction: UNKNOWN
+
+Reason:
+Engine failed to detect sufficient signals for ADD_DENOM
+
+Severity: HIGH
+------------------------------------

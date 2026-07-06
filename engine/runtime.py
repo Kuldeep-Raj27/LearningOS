@@ -22,6 +22,7 @@ import engine.policy as policy_engine
 from engine.evidence import Fraction, EvidenceResult
 from engine.belief import BeliefState
 from engine.policy import PolicyResult
+import engine.session_store as session_store
 
 
 # ---------------------------------------------------------------------------
@@ -60,25 +61,20 @@ def _max_weight(evidence_weights: dict[str, float]) -> float:
 # Pipeline
 # ---------------------------------------------------------------------------
 
-def run(event: StudentEvent, curriculum: dict) -> DiagnosisResult:
-    """
-    Execute the full diagnostic pipeline for one student event.
-
-    Parameters
-    ----------
-    event      : the student's fraction-addition response
-    curriculum : parsed curriculum dict (from fractions.yaml)
-
-    Returns
-    -------
-    DiagnosisResult containing belief vector, diagnosis, policy, and
-    plain-English explanation.
-    """
+def run(event: StudentEvent, curriculum: dict, session_id: str) -> DiagnosisResult:
+    """Execute the full diagnostic pipeline tracking state persistently over time."""
     misconception   = curriculum["misconception"]
     mid             = misconception["id"]
     weights         = misconception["evidence_weights"]
     policies        = [curriculum["policy"]]
     threshold       = curriculum["exit_condition"]["min_belief_threshold"]
+
+    # ── Stage 0: Session State Management ────────────────────────────────────
+    # Check if the store contains an existing historical state for this learner
+    if session_store.has_state(session_id):
+        state = session_store.get_state(session_id)
+    else:
+        state = belief_engine.initial_state([mid])
 
     # ── Stage 1: Evidence Engine ─────────────────────────────────────────────
     ev: EvidenceResult = evidence_engine.run(
@@ -89,8 +85,13 @@ def run(event: StudentEvent, curriculum: dict) -> DiagnosisResult:
     )
 
     # ── Stage 2: Belief Engine ───────────────────────────────────────────────
-    state: BeliefState = belief_engine.initial_state([mid])
+    # Fold the newly captured evidence directly into our state object
     state = belief_engine.update(state, ev.vector, mid)
+
+    # Save the mutated state directly back into our isolated session memory store
+    session_store.save_state(session_id, state)
+
+    # Normalize and detect dominant misconceptions against the accumulated session
     normed: dict[str, float] = belief_engine.normalize(state, _max_weight(weights))
     top: str | None = belief_engine.dominant(normed, threshold)
 

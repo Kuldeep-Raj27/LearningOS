@@ -292,7 +292,7 @@ class TestRuntimePipeline:
 
     def test_E1_classic_answer_returns_full_diagnosis(self):
         event = StudentEvent(a=A, b=B, answer=MISCONCEPTION_ANSWER)
-        result = pipeline_run(event, CURRICULUM)
+        result = pipeline_run(event, CURRICULUM, session_id="test_E1")
         assert result.top_misconception == "NUMERATOR_DENOMINATOR_ADDITION"
         assert result.policy == "CONCEPT_REMINDER"
         assert len(result.signals) == 2
@@ -300,7 +300,7 @@ class TestRuntimePipeline:
 
     def test_E2_correct_answer_returns_no_action(self):
         event = StudentEvent(a=A, b=B, answer=CORRECT_ANSWER)
-        result = pipeline_run(event, CURRICULUM)
+        result = pipeline_run(event, CURRICULUM, session_id="test_E2")
         assert result.top_misconception is None
         assert result.policy == "NO_ACTION"
         assert result.signals == []
@@ -308,6 +308,7 @@ class TestRuntimePipeline:
 
     def test_E3_http_diagnose_returns_200_for_valid_input(self, http_client):
         response = http_client.post("/diagnose", json={
+            "session_id": "http_test_1",
             "a_numerator": 3, "a_denominator": 4,
             "b_numerator": 2, "b_denominator": 5,
             "student_numerator": 5, "student_denominator": 9,
@@ -320,6 +321,7 @@ class TestRuntimePipeline:
 
     def test_E4_http_diagnose_returns_422_for_zero_denominator(self, http_client):
         response = http_client.post("/diagnose", json={
+            "session_id": "http_test_2",
             "a_numerator": 3, "a_denominator": 0,   # ← invalid
             "b_numerator": 2, "b_denominator": 5,
             "student_numerator": 5, "student_denominator": 9,

@@ -1,0 +1,442 @@
+[
+  {
+    "problem": {
+      "a": "3/4",
+      "b": "2/5"
+    },
+    "student_answer": "19/20",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "1/3",
+      "b": "1/6"
+    },
+    "student_answer": "1/2",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "1/4",
+      "b": "2/4"
+    },
+    "student_answer": "3/4",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "2/6",
+      "b": "1/6"
+    },
+    "student_answer": "1/2",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "3/4",
+      "b": "2/5"
+    },
+    "student_answer": "5/9",
+    "labels": {
+      "teacher_1": "ADD_DENOM",
+      "teacher_2": "ADD_DENOM"
+    }
+  },
+  {
+    "problem": {
+      "a": "1/3",
+      "b": "1/6"
+    },
+    "student_answer": "2/9",
+    "labels": {
+      "teacher_1": "ADD_DENOM",
+      "teacher_2": "ADD_DENOM"
+    }
+  },
+  {
+    "problem": {
+      "a": "1/4",
+      "b": "2/4"
+    },
+    "student_answer": "3/4",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "2/6",
+      "b": "1/6"
+    },
+    "student_answer": "3/6",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "OTHER"
+    }
+  },
+  {
+    "problem": {
+      "a": "3/4",
+      "b": "2/5"
+    },
+    "student_answer": "5/20",
+    "labels": {
+      "teacher_1": "NUM_ONLY",
+      "teacher_2": "OTHER"
+    }
+  },
+  {
+    "problem": {
+      "a": "1/3",
+      "b": "1/6"
+    },
+    "student_answer": "1/2",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "1/4",
+      "b": "2/4"
+    },
+    "student_answer": "3/4",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "2/6",
+      "b": "1/6"
+    },
+    "student_answer": "3/6",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "OTHER"
+    }
+  },
+  {
+    "problem": {
+      "a": "3/4",
+      "b": "2/5"
+    },
+    "student_answer": "19/20",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "1/3",
+      "b": "1/6"
+    },
+    "student_answer": "3/6",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "OTHER"
+    }
+  },
+  {
+    "problem": {
+      "a": "1/4",
+      "b": "2/4"
+    },
+    "student_answer": "3/4",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "2/6",
+      "b": "1/6"
+    },
+    "student_answer": "3/6",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "OTHER"
+    }
+  },
+  {
+    "problem": {
+      "a": "3/4",
+      "b": "2/5"
+    },
+    "student_answer": "17/20",
+    "labels": {
+      "teacher_1": "OTHER",
+      "teacher_2": "OTHER"
+    }
+  },
+  {
+    "problem": {
+      "a": "1/3",
+      "b": "1/6"
+    },
+    "student_answer": "1/2",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "1/4",
+      "b": "2/4"
+    },
+    "student_answer": "3/4",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "2/6",
+      "b": "1/6"
+    },
+    "student_answer": "1/2",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "3/4",
+      "b": "2/5"
+    },
+    "student_answer": "5/9",
+    "labels": {
+      "teacher_1": "ADD_DENOM",
+      "teacher_2": "ADD_DENOM"
+    }
+  },
+  {
+    "problem": {
+      "a": "1/3",
+      "b": "1/6"
+    },
+    "student_answer": "2/9",
+    "labels": {
+      "teacher_1": "ADD_DENOM",
+      "teacher_2": "ADD_DENOM"
+    }
+  },
+  {
+    "problem": {
+      "a": "1/4",
+      "b": "2/4"
+    },
+    "student_answer": "3/8",
+    "labels": {
+      "teacher_1": "ADD_DENOM",
+      "teacher_2": "ADD_DENOM"
+    }
+  },
+  {
+    "problem": {
+      "a": "2/6",
+      "b": "1/6"
+    },
+    "student_answer": "3/12",
+    "labels": {
+      "teacher_1": "ADD_DENOM",
+      "teacher_2": "ADD_DENOM"
+    }
+  },
+  {
+    "problem": {
+      "a": "3/4",
+      "b": "2/5"
+    },
+    "student_answer": "19/20",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "1/3",
+      "b": "1/6"
+    },
+    "student_answer": "1/2",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "1/4",
+      "b": "2/4"
+    },
+    "student_answer": "3/4",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "2/6",
+      "b": "1/6"
+    },
+    "student_answer": "1/2",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "3/4",
+      "b": "2/5"
+    },
+    "student_answer": "19/20",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "1/3",
+      "b": "1/6"
+    },
+    "student_answer": "9/18",
+    "labels": {
+      "teacher_1": "CROSS_MULT",
+      "teacher_2": "OTHER"
+    }
+  },
+  {
+    "problem": {
+      "a": "1/4",
+      "b": "2/4"
+    },
+    "student_answer": "3/4",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "2/6",
+      "b": "1/6"
+    },
+    "student_answer": "3/6",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "OTHER"
+    }
+  },
+  {
+    "problem": {
+      "a": "3/4",
+      "b": "2/5"
+    },
+    "student_answer": "5/9",
+    "labels": {
+      "teacher_1": "ADD_DENOM",
+      "teacher_2": "ADD_DENOM"
+    }
+  },
+  {
+    "problem": {
+      "a": "1/3",
+      "b": "1/6"
+    },
+    "student_answer": "1/2",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "1/4",
+      "b": "2/4"
+    },
+    "student_answer": "3/4",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "2/6",
+      "b": "1/6"
+    },
+    "student_answer": "1/2",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "3/4",
+      "b": "2/5"
+    },
+    "student_answer": "6/20",
+    "labels": {
+      "teacher_1": "CROSS_MULT",
+      "teacher_2": "OTHER"
+    }
+  },
+  {
+    "problem": {
+      "a": "1/3",
+      "b": "1/6"
+    },
+    "student_answer": "3/6",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "OTHER"
+    }
+  },
+  {
+    "problem": {
+      "a": "1/4",
+      "b": "2/4"
+    },
+    "student_answer": "3/4",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "CORRECT"
+    }
+  },
+  {
+    "problem": {
+      "a": "2/6",
+      "b": "1/6"
+    },
+    "student_answer": "3/6",
+    "labels": {
+      "teacher_1": "CORRECT",
+      "teacher_2": "OTHER"
+    }
+  }
+]

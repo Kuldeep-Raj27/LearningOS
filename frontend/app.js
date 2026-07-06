@@ -16,6 +16,18 @@
 
 "use strict";
 
+// Ensure a persistent unique tracking id exists inside localStorage
+if (!localStorage.getItem("learning_os_session_id")) {
+    let newId;
+    try {
+        newId = crypto.randomUUID();
+    } catch (e) {
+        newId = "session_" + Date.now() + "_" + Math.round(Math.random() * 1000000);
+    }
+    localStorage.setItem("learning_os_session_id", newId);
+}
+const CURRENT_SESSION_ID = localStorage.getItem("learning_os_session_id");
+
 // ── DOM references ───────────────────────────────────────────────────────────
 const form          = document.getElementById("diagnose-form");
 const btnDiagnose   = document.getElementById("diagnose-btn");
@@ -68,6 +80,7 @@ form.addEventListener("submit", async (e) => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        session_id: CURRENT_SESSION_ID, // Transmit state token
         a_numerator: aN, a_denominator: aD,
         b_numerator: bN, b_denominator: bD,
         student_numerator: ansN, student_denominator: ansD,

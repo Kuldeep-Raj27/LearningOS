@@ -17,6 +17,7 @@ from pydantic import BaseModel, field_validator
 from engine.evidence import Fraction
 from engine.runtime import StudentEvent, run as pipeline_run
 from logger import log_diagnosis
+import engine.session_store as session_store
 
 # ---------------------------------------------------------------------------
 # Load curriculum once at startup (not per-request)
@@ -53,12 +54,20 @@ class DiagnoseRequest(BaseModel):
     student_numerator,
     student_denominator          : student's answer (e.g. 5 and 9 for 5/9)
     """
+    session_id: str  # Track individual learner session history
     a_numerator: int
     a_denominator: int
     b_numerator: int
     b_denominator: int
     student_numerator: int
     student_denominator: int
+
+    @field_validator("session_id")
+    @classmethod
+    def session_id_must_not_be_empty(cls, v: str) -> str:
+        if not v.strip():
+            raise ValueError("session_id cannot be empty or whitespace.")
+        return v
 
     @field_validator("a_denominator", "b_denominator", "student_denominator")
     @classmethod
@@ -99,7 +108,8 @@ def diagnose(req: DiagnoseRequest) -> dict:
     )
 
     try:
-        result = pipeline_run(event, CURRICULUM)
+        # Pass session_id explicitly down to the engine runner
+        result = pipeline_run(event, CURRICULUM, session_id=req.session_id)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
@@ -118,4 +128,16 @@ def diagnose(req: DiagnoseRequest) -> dict:
         "policy_message": result.policy_message,
         "explanation": result.explanation,
         "signals": result.signals,
+    }
+
+@app.get("/debug/session/{session_id}")
+def debug_session(session_id: str):
+    """Inspect tracking variables for a targeted session."""
+    state = session_store.get_state(session_id)
+    if not state:
+        raise HTTPException(status_code=404, detail="No active session found with that identifier.")
+    return {
+        "session_id": session_id,
+        "observation_count": state.observation_count,
+        "raw_scores": state.scores
     }

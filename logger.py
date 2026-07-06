@@ -38,6 +38,7 @@ LOG_PATH = Path("docs") / "research_log.jsonl"
 def build_entry(
     *,
     source: str,                       # "api" or "replay"
+    session_id: str,
     a_num: int, a_den: int,
     b_num: int, b_den: int,
     ans_num: int, ans_den: int,
@@ -61,6 +62,7 @@ def build_entry(
     return {
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "source": source,
+        "session_id": session_id,
         "input": {
             "a": f"{a_num}/{a_den}",
             "b": f"{b_num}/{b_den}",
@@ -118,6 +120,7 @@ def log_diagnosis(
     """
     entry = build_entry(
         source=source,
+        session_id=getattr(result, "session_id", "unknown_api_session"),
         a_num=a_num, a_den=a_den,
         b_num=b_num, b_den=b_den,
         ans_num=ans_num, ans_den=ans_den,
